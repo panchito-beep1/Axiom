@@ -15,7 +15,7 @@ print([[
    YMM   ""`,m"       "Mm,MMM  "YMMMMMP" MMM  M'  "MMM
 ]])
 
---axiom panchito
+--axiom panDSAMPSDFMKSDL;PDKFINMSXDIKFNSDFIKNSDFKJINSDFKJINMSDJFNMSDJFNSDJKFN  
 
 local V = "V6.9.1"
 
@@ -529,16 +529,22 @@ end
 
 function Axiom._Internal.ApplyTitleBarFocus(titleBar, theme, darkenAmount)
     darkenAmount = darkenAmount or 0.25
+    local function darkened(c)
+        if typeof(c) ~= "Color3" then return c end
+        return Color3.new(
+            c.R * (1 - darkenAmount),
+            c.G * (1 - darkenAmount),
+            c.B * (1 - darkenAmount)
+        )
+    end
     local hovered = false
     local function refresh()
-        local target = hovered
-            and theme.TitleBg
-            or  darkenColor(theme.TitleBg, darkenAmount)
+        local target = hovered and theme.TitleBg or darkened(theme.TitleBg)
         TweenService:Create(titleBar, TWEEN_FAST, { BackgroundColor3 = target }):Play()
     end
     titleBar.MouseEnter:Connect(function() hovered = true;  refresh() end)
     titleBar.MouseLeave:Connect(function() hovered = false; refresh() end)
-    titleBar.BackgroundColor3 = darkenColor(theme.TitleBg, darkenAmount) -- start unfocused
+    titleBar.BackgroundColor3 = darkened(theme.TitleBg)
     return refresh
 end
 
